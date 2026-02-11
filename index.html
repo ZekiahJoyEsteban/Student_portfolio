@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zekiah Joy | IT Student Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    :root {
+      --pink: #ff85c2;
+      --pink-dark: #e065a3;
+      --pink-light: #ffe4f0;
+      --pink-soft: #ffb3d9;
+      --text: #2d1a26;
+      --gray: #555;
+      --white: #fff9fb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--pink-light) 0%, #fff0f8 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--pink);
+      color: white;
+      padding: 1.5rem 5%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(255, 133, 194, 0.3);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 5%;
+      background: linear-gradient(rgba(255, 133, 194, 0.15), rgba(255, 179, 217, 0.08));
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      margin-bottom: 1rem;
+      color: var(--pink-dark);
+    }
+
+    .hero h2 {
+      font-size: 1.9rem;
+      color: var(--pink-dark);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0.5rem;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(255, 133, 194, 0.35);
+    }
+
+    .btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(224, 101, 163, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--pink);
+      color: var(--pink-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--pink);
+      color: white;
+    }
+
+    /* Sections */
+    section {
+      padding: 8rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2.section-title {
+      text-align: center;
+      font-size: 3rem;
+      color: var(--pink-dark);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    h2.section-title::after {
+      content: '';
+      width: 120px;
+      height: 5px;
+      background: var(--pink);
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(255, 179, 217, 0.25);
+      transition: all 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 15px 35px rgba(255, 133, 194, 0.35);
+    }
+
+    .skill-card i {
+      font-size: 3.2rem;
+      color: var(--pink);
+      margin-bottom: 1rem;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(255, 179, 217, 0.2);
+      transition: all 0.4s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 45px rgba(255, 133, 194, 0.35);
+    }
+
+    .project-img {
+      height: 220px;
+      background: linear-gradient(45deg, var(--pink-soft), var(--pink-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    .project-info {
+      padding: 1.8rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--pink-dark);
+      color: white;
+      text-align: center;
+      padding: 3rem 5%;
+      margin-top: 4rem;
+    }
+
+    .social-links {
+      margin: 1.5rem 0;
+      font-size: 1.8rem;
+    }
+
+    .social-links a {
+      color: white;
+      margin: 0 1rem;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--pink-light);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--pink);
+        flex-direction: column;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">Zekiah<span>Joy</span></a>
+      
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Hallo!, I'm Zekiah Joy ♡</h1>
+      <h2>BSIT Student | Future Animator (and maybe Cybersecurity?)</h2>
+      <div>
+        <a href="#projects" class="btn">View My Projects</a>
+        <a href="#contact" class="btn btn-outline">Let's Chat!</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p style="max-width: 760px; margin: 0 auto; font-size: 1.2rem; text-align: center;">
+      Nyahallo! My name is Zekiah, 18 years old, fav color is pink (Obviously!), i like sweets, fried (unhealthy, right?) and veggies,
+      I draw and dance, i watch anime, J-drama and C-drama (I like fantasy, adventure, romace, slice-of-life). I'm a freshmen college student currently taking a BSIT course. Originally
+      want to take a course of BMMA (Bachelor of Multimedia Arts) but since the course is not available here, 
+      I go with my second choice which is BSIT, even tho It's far from my dream, I really do enjoy coding!
+      I've heard that BSIT major offers It?! Let's find out! 
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fab fa-html5"></i>
+        <h3>HTML5</h3>
+        <p>Semantic & Accessible</p>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-css3-alt"></i>
+        <h3>CSS3</h3>
+        <p>Flexbox • Grid • Animations</p>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-js"></i>
+        <h3>JavaScript</h3>
+        <p>ES6+ • DOM • Fetch API</p>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-react"></i>
+        <h3>React</h3>
+        <p>Basics & Hooks</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-paint-brush"></i>
+        <h3>UI/UX Design</h3>
+        <p>Figma • Cute aesthetics</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-database"></i>
+        <h3>MySQL</h3>
+        <p>Basic CRUD & Joins</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">My Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-img">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div class="project-info">
+          <h3>Pink To-Do List</h3>
+          <p>Aesthetic task manager with localStorage and cute animations</p>
+        </div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-img">
+          <i class="fas fa-cloud-sun"></i>
+        </div>
+        <div class="project-info">
+          <h3>Cute Weather App</h3>
+          <p>Weather dashboard using OpenWeather API with pastel theme</p>
+        </div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-img">
+          <i class="fas fa-gamepad"></i>
+        </div>
+        <div class="project-info">
+          <h3>Match-3 Pink Game</h3>
+          <p>Simple candy crush style game made with vanilla JavaScript</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Get in Touch ♡</h2>
+    <p style="text-align: center; font-size: 1.3rem; max-width: 600px; margin: 0 auto 3rem;">
+      I'm currently looking for internship opportunities or just want to talk about web dev & cute designs!<br>
+      Feel free to message me anytime ☁️
+    </p>
+    
+    <div style="text-align: center;">
+      <a href="mailto:zekiahjoy@example.com" class="btn">Email Me → zekiahjoy@example.com</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with ♡ by Zekiah Joy • 2026</p>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+
+    mobileMenu.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      
+      // Change icon
+      const icon = mobileMenu.querySelector('i');
+      if (navLinks.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = mobileMenu.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+  </script>
+
+</body>
+</html>
